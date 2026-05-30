@@ -1,0 +1,110 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:      #FDF6E3;
+    --surface: #EEE8D5;
+    --border:  #93A1A1;
+    --text:    #657B83;
+    --heading: #073642;
+    color-scheme: light;
+  }
+
+  /* D8: Solarized Dark */
+  [data-theme="dark"] {
+    --bg:      #002B36;
+    --surface: #073642;
+    --border:  #586E75;
+    --text:    #839496;
+    --heading: #FDF6E3;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--heading);
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl font-medium text-sm transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary   { @apply btn bg-sol-coral text-white hover:brightness-110 focus-visible:ring-sol-coral shadow-card; }
+  .btn-secondary {
+    @apply btn hover:brightness-95 focus-visible:ring-sol-blue border;
+    background-color: var(--surface);
+    color: var(--heading);
+    border-color: var(--border);
+  }
+  .btn-ghost {
+    @apply btn focus-visible:ring-sol-blue;
+    color: var(--text);
+  }
+  .btn-ghost:hover { background-color: var(--surface); }
+  .btn-danger    { @apply btn bg-sol-red text-white hover:brightness-110 focus-visible:ring-sol-red shadow-card; }
+  .btn-blue      { @apply btn bg-sol-blue text-white hover:brightness-110 focus-visible:ring-sol-blue shadow-card; }
+  .btn-green     { @apply btn bg-sol-green text-white hover:brightness-110 focus-visible:ring-sol-green shadow-card; }
+
+  /* Cards - use inline style or class for bg to support dark mode */
+  .card {
+    @apply rounded-2xl shadow-card;
+    background-color: white;
+    border: 1px solid #93A1A1;
+  }
+  .card-lg {
+    @apply rounded-3xl shadow-card-lg;
+    background-color: white;
+    border: 1px solid #93A1A1;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:border-sol-blue focus:ring-1 focus:ring-sol-blue transition-colors;
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--heading);
+  }
+  .input::placeholder { color: var(--border); }
+
+  /* Badges */
+  .badge         { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-coral   { @apply badge bg-sol-coral/10 text-sol-coral border border-sol-coral/20; }
+  .badge-blue    { @apply badge bg-sol-blue/10 text-sol-blue border border-sol-blue/20; }
+  .badge-green   { @apply badge bg-sol-green/10 text-sol-green border border-sol-green/20; }
+  .badge-amber   { @apply badge bg-sol-amber/10 text-sol-amber border border-sol-amber/20; }
+  .badge-violet  { @apply badge bg-sol-violet/10 text-sol-violet border border-sol-violet/20; }
+}
+
+/* D8: dark mode card overrides */
+[data-theme="dark"] .card,
+[data-theme="dark"] .card-lg {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+/* D7: Score fly animation class for dynamic use */
+.animate-score-fly {
+  animation: scoreFly 1.2s ease-out forwards;
+}
+
+/* D8: dark mode overrides for sol-base classes used inline */
+[data-theme="dark"] .bg-sol-base3  { background-color: #002B36; }
+[data-theme="dark"] .bg-sol-base2  { background-color: #073642; }
+[data-theme="dark"] .text-sol-base02 { color: #FDF6E3; }
+[data-theme="dark"] .text-sol-base00 { color: #839496; }
+[data-theme="dark"] .text-sol-base1  { color: #586E75; }
+[data-theme="dark"] .border-sol-base2 { border-color: #586E75; }
+[data-theme="dark"] .bg-white       { background-color: #073642; }

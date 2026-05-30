@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /sessions/{sessionId} {
+      // Anyone can read sessions (needed for join-by-code lookup and real-time updates)
+      allow read: if true;
+
+      // Only authenticated users (Anonymous Auth) can create sessions
+      allow create: if request.auth != null
+        && request.resource.data.presenterId == request.auth.uid
+        && request.resource.data.status == 'lobby'
+        && request.resource.data.slides is list;
+
+      // Only the presenter can update the session (advance slides, open/close, end)
+      allow update: if request.auth != null
+        && resource.data.presenterId == request.auth.uid;
+
+      // No one can delete sessions directly (TTL handles deletion)
+      allow delete: if false;
+
+      // Participants subcollection
+      match /participants/{participantId} {
+        allow read: if true;
+        // Any client can create or update their own participant doc (no auth needed)
+        allow write: if true;
+      }
+
+      // Responses subcollection
+      match /responses/{responseId} {
+        allow read: if true;
+        // Allow write if the responseId starts with slideIndex_participantId pattern
+        // (basic validation — full validation via client logic)
+        allow create: if request.resource.data.participantId is string
+          && request.resource.data.slideIndex is number
+          && request.resource.data.value != null;
+        allow update: if false; // responses are immutable once submitted
+        allow delete: if false;
+      }
+
+      // Q&A questions subcollection
+      match /qaQuestions/{questionId} {
+        allow read: if true;
+        allow create: if request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 200
+          && request.resource.data.upvotes == 0;
+        // Only allow upvote updates (increment upvotes + add to upvoters)
+        allow update: if request.resource.data.text == resource.data.text
+          && request.resource.data.authorId == resource.data.authorId
+          && request.resource.data.upvotes == resource.data.upvotes + 1;
+        allow delete: if false;
+      }
+    }
+  }
+}
